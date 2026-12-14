@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Documentation &amp; Support — Deskpin by Granito Labs</title>
+  <link rel="icon" type="image/png" href="assets/deskpin-favicon-32x32.png"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/deskpin-logo-144x144.png" alt="Deskpin logo"/>
+        <span>Deskpin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Product</a>
+        <a href="support.html" class="active">Docs &amp; Support</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <h1>Documentation &amp; Support</h1>
+    <div class="doc-meta">
+      <strong>Support Hours:</strong> Monday – Friday, 09:00 – 18:00 WET/WEST (Lisbon time) ·
+      <strong>First Response SLA:</strong> Within 1 business day ·
+      <strong>Email:</strong> <a href="mailto:support@granitolabs.com">support@granitolabs.com</a>
+    </div>
+
+    <div class="callout">
+      <strong>Need help configuring JSM Assets or floor plans?</strong> Email <a href="mailto:support@granitolabs.com">support@granitolabs.com</a> with your site URL and a brief description — we respond within 1 business day.
+    </div>
+
+    <h2>Quickstart Guide (Under 15 Minutes)</h2>
+    <ol>
+      <li><strong>Install Deskpin</strong> from the Atlassian Marketplace onto your Jira Service Management Cloud site (with Assets enabled).</li>
+      <li><strong>Connect JSM Assets:</strong> Open <strong>Jira Settings → Apps → Deskpin</strong>. Use the setup wizard to either create the sample Deskpin schema (Desk, Room, Parking Spot), import a CSV, or map your existing Assets object types via AQL.</li>
+      <li><strong>Upload floor plans &amp; drop pins:</strong> In <strong>Floors &amp; plans</strong>, upload your office floor plan PNG/JPG and drag each resource pin onto its spot.</li>
+      <li><strong>Set booking &amp; check-in rules:</strong> In <strong>Rules</strong>, configure opening hours, max booking duration, advance window, per-person limits, and the QR check-in window (e.g. 15 minutes before/after start).</li>
+      <li><strong>Print QR codes:</strong> In <strong>QR codes</strong>, pick your JSM Customer Portal and print the PDF label sheet for desks and meeting rooms.</li>
+      <li><strong>Start booking:</strong> Employees open your JSM Customer Portal and book directly from the floor plan — no Jira license required. Facilities agents view all bookings and export CSVs from <strong>JSM Project → Queues → Space calendar</strong>.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+    <ul>
+      <li><strong>Do employees need a Jira license to book a desk?</strong> No. Deskpin runs inside the JSM Customer Portal for portal customers and unlicensed users.</li>
+      <li><strong>Where is my booking and floor-plan data stored?</strong> 100% inside your Atlassian Cloud site via Atlassian Forge SQL. Zero data leaves Atlassian Cloud.</li>
+      <li><strong>How does automatic no-show release work?</strong> Every 5 minutes, a Forge scheduled trigger checks active bookings whose check-in window has closed without a check-in, frees the space immediately, and shows a notice to the user on their next portal visit.</li>
+      <li><strong>Does QR check-in work if the user isn't logged in on their phone?</strong> Yes. The QR deep link (<code>?deskpin=checkin&amp;r=...</code>) survives the Atlassian login flow and opens the check-in panel automatically once signed in.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026–2027 Granito Labs · Built in Portugal</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security Statement</a>
+        <a href="support.html">Documentation &amp; Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

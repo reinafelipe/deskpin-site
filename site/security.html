@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Security Statement — Deskpin by Granito Labs</title>
+  <link rel="icon" type="image/png" href="assets/deskpin-favicon-32x32.png"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/deskpin-logo-144x144.png" alt="Deskpin logo"/>
+        <span>Deskpin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Product</a>
+        <a href="support.html">Docs &amp; Support</a>
+        <a href="security.html" class="active">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <h1>Security Statement — Deskpin</h1>
+    <div class="doc-meta">
+      <strong>Vendor:</strong> Granito Labs ·
+      <strong>Architecture:</strong> 100% Atlassian Forge (Runs on Atlassian) ·
+      <strong>Security Contact:</strong> <a href="mailto:security@granitolabs.com">security@granitolabs.com</a>
+    </div>
+
+    <div class="callout">
+      <strong>Zero-Egress Guarantee:</strong> Deskpin declares no <code>permissions.external</code> entries and does not relax Content Security Policy (CSP) directives. All data stays strictly inside your Atlassian Cloud site.
+    </div>
+
+    <h2>1. Architecture &amp; Tenant Isolation</h2>
+    <ul>
+      <li><strong>100% Atlassian Forge:</strong> Runs on Atlassian's managed <code>nodejs24.x</code> runtime, Custom UI, and Forge SQL with zero external hosting or CDNs.</li>
+      <li><strong>Isolated storage:</strong> Each installation uses its own tenant-isolated Forge SQL database provisioned and encrypted by Atlassian.</li>
+    </ul>
+
+    <h2>2. Authentication, Authorization &amp; Access Control</h2>
+    <ul>
+      <li><strong>Server-side identity only:</strong> Every resolver reads caller identity (<code>accountId</code>, <code>accountType</code>, <code>cloudId</code>) exclusively from the platform-signed Forge invocation context.</li>
+      <li><strong>Module isolation:</strong> Each UI surface (<code>portal</code>, <code>my-bookings</code>, <code>admin</code>, <code>agenda</code>) maps to its own Forge resolver function and enforces module-key checks server-side.</li>
+      <li><strong>Role enforcement:</strong> Admin resolvers verify Jira Administrator permissions on every call; Space Calendar resolvers restrict access to licensed agents; anonymous portal visitors see anonymized availability only.</li>
+      <li><strong>Least-privilege scopes:</strong> Requests only the minimal Jira, JSM, Assets (no delete scopes), and <code>report:personal-data</code> scopes required for core features.</li>
+    </ul>
+
+    <h2>3. Secure Coding &amp; Data Protection</h2>
+    <ul>
+      <li><strong>Parameterized SQL:</strong> All user-supplied values are bound via parameterized Forge SQL queries.</li>
+      <li><strong>Atomic booking locks:</strong> Double bookings are prevented atomically via unique slot constraints (<code>booking_slot</code>) and compare-and-set updates.</li>
+      <li><strong>Log hygiene:</strong> Logs record only event names, error codes, and aggregate counts — never user names, emails, or Assets content.</li>
+      <li><strong>Automated privacy &amp; retention:</strong> Daily maintenance enforces retention (default 13 months), purges abandoned uploads, and erases closed Atlassian accounts via the Personal Data Reporting API.</li>
+    </ul>
+
+    <h2>4. Vulnerability Disclosure</h2>
+    <p>Please report potential security issues responsibly to <a href="mailto:security@granitolabs.com">security@granitolabs.com</a> with reproduction steps. We aim to acknowledge reports within 2 business days and prioritize critical fixes for immediate Forge deployment.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026–2027 Granito Labs · Built in Portugal</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security Statement</a>
+        <a href="support.html">Documentation &amp; Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

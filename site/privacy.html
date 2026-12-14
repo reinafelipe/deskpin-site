@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Privacy Policy — Deskpin by Granito Labs</title>
+  <link rel="icon" type="image/png" href="assets/deskpin-favicon-32x32.png"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/deskpin-logo-144x144.png" alt="Deskpin logo"/>
+        <span>Deskpin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Product</a>
+        <a href="support.html">Docs &amp; Support</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html" class="active">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <h1>Privacy Policy — Deskpin</h1>
+    <div class="doc-meta">
+      <strong>Vendor:</strong> Granito Labs (Portugal, European Union) ·
+      <strong>Product:</strong> Deskpin: Desk &amp; Room Booking for Jira Service Management Cloud ·
+      <strong>Contact:</strong> <a href="mailto:support@granitolabs.com">support@granitolabs.com</a>
+    </div>
+
+    <h2>1. Zero-Egress Architecture ("Runs on Atlassian")</h2>
+    <p>Deskpin is built <strong>100% on Atlassian Forge</strong> and runs exclusively within Atlassian's cloud infrastructure:</p>
+    <ul>
+      <li><strong>No external servers:</strong> We do not operate any external backend, database, or analytics server.</li>
+      <li><strong>No data egress:</strong> Deskpin makes zero outbound network requests to third-party domains (<code>permissions.external</code> is not declared in the manifest).</li>
+      <li><strong>No third-party sub-processors:</strong> All app data stays inside your Atlassian Cloud site's dedicated Forge SQL storage and follows your Atlassian data residency and security controls.</li>
+    </ul>
+
+    <h2>2. Data We Process and Store</h2>
+    <table>
+      <thead>
+        <tr><th>Data Category</th><th>What Is Stored</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>User identifier</td><td>Atlassian <code>accountId</code> in bookings, upload sessions, and audit metadata</td><td>Identify reservation owners, enforce per-person limits, and support check-in/cancellation</td></tr>
+        <tr><td>Space inventory</td><td>Mapped copies of JSM Assets objects (ID, name, type, floor, capacity, attributes)</td><td>Render availability and execute automated no-show releases</td></tr>
+        <tr><td>Bookings</td><td>Start/end UTC timestamps, status (<code>booked</code>, <code>checked_in</code>, <code>released</code>, <code>cancelled</code>), check-in time, portal notices</td><td>Core reservation workflow and no-show auto-release</td></tr>
+        <tr><td>Floor plans &amp; policies</td><td>Floor plan images (stored in Forge SQL chunks), pin coordinates, and booking rules</td><td>Interactive floor-plan booking and policy enforcement</td></tr>
+      </tbody>
+    </table>
+    <p><strong>What we do NOT store:</strong> Deskpin does not persist user names, email addresses, passwords, IP addresses, or payment details in Forge SQL. Agent views resolve display names on demand via Jira's User API (<code>read:jira-user</code>) without saving them. Anonymous portal visitors see availability only and never receive any <code>accountId</code> or name. Logs contain only counters and opaque IDs.</p>
+
+    <h2>3. Data Retention &amp; Automated Deletion</h2>
+    <ol>
+      <li><strong>Completed bookings:</strong> Reservations ended more than <strong>13 months</strong> ago (configurable by a Jira Administrator) are permanently deleted by the daily maintenance job.</li>
+      <li><strong>Slots &amp; abandoned uploads:</strong> Past time slots older than 24 hours, superseded floor-plan versions, and expired upload sessions are automatically purged.</li>
+      <li><strong>Closed Atlassian accounts (GDPR Right to Erasure):</strong> Every 7 days, Deskpin reports stored <code>accountId</code> values to Atlassian's Personal Data Reporting API (<code>report:personal-data</code>) and deletes/redacts bookings belonging to closed accounts.</li>
+      <li><strong>App uninstallation:</strong> Uninstalling Deskpin deletes its Forge SQL database according to Atlassian's Forge data lifecycle policy.</li>
+    </ol>
+
+    <h2>4. Legal Basis (GDPR / EU)</h2>
+    <p>Where EU/EEA or UK data protection law applies, Deskpin processes Atlassian <code>accountId</code> references strictly on behalf of the subscribing organization (Data Controller) to perform the workspace booking service (GDPR Art. 6(1)(b) / Art. 6(1)(f)). Because no data leaves Atlassian Cloud, Granito Labs does not receive, view, or transfer customer personal data outside your Atlassian tenant.</p>
+
+    <h2>5. Your Rights &amp; Contact</h2>
+    <p>End users should direct access, correction, or erasure requests to their organization's Jira Administrator. Administrators can manage retention in <strong>Jira Settings → Apps → Deskpin</strong> or contact <a href="mailto:support@granitolabs.com">support@granitolabs.com</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026–2027 Granito Labs · Built in Portugal</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="security.html">Security Statement</a>
+        <a href="support.html">Documentation &amp; Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
